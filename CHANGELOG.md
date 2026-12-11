@@ -1,3 +1,75 @@
+# <img src="https://img.shields.io/badge/-minor%20release-cd6f68?style=for-the-badge"> **46.3.0** *(2026-12-11)*
+
+</br><img src="https://img.shields.io/badge/-new%20features-green">
+- Added Oskil River
+- Updated BlackCoast, Gorodok, Goosebay, Manicouagan and Yehorivka minimaps
+- Added a quick search bar: press `Ctrl+F` on the map to search and jump to any map, layer or flag (shortcut can be changed in `Settings > Shortcuts`)
+- Settings have been fully reworked
+  - You can know research settings by keywords
+  - Each setting now have a proper description directly under it
+  - Splitted layer and factions settings in two separate panel  
+  - Added a new settings to enable/disable SquadMortarOverlay connection. SquadCalc won't trigger scarry security message from the browser *"squadcalc.app wants to access your local network.."* unless you enable it.
+  - Added a new setting to show/hide the layer path between flags (thanks creabled!)
+  - Removed settings
+
+</br><img src="https://img.shields.io/badge/-%20improv%20-orange">
+
+- Dragging a marker outside of max range now update its icon while dragging instead of on left clic release
+- Migrated to Leaflet v2.0.0-beta.6 ([#529](https://github.com/sh4rkman/SquadCalc/issues/529))
+  - Placing a marker won't throw an 404 anymore (fix [#273](https://github.com/sh4rkman/SquadCalc/issues/273))
+  - Tons of performance improvements
+  - Tons of accessibility improvements
+- Reworked dropdowns (Migrated from select2 to choices.js, dropped jQuery entierely)
+- All layers are now loaded once at startup, the layer dropdown fills instantly when switching map
+
+
+</br><img src="https://img.shields.io/badge/-bug%20fixes-b22">  
+- Fixed a rare bug in flag selection for Tallil_RAAS_v2 (thanks jellyfish!)
+
+
+# <img src="https://img.shields.io/badge/-minor%20release-cd6f68?style=for-the-badge"> **46.2.0** *(2026-11-01)*
+
+</br><img src="https://img.shields.io/badge/-new%20features-green">
+- All emplacements (Mortars, Habs, Crates, ...) in a layer are now shown, useful for Seed and Jensen's Range layers which have emplacements on the map by default
+- Emplacement markers on the map are now hoverable and show a tooltip
+- Vehicle and emplacement markers on the map are now clickable, opening a dialog with info and a bigger image
+- Updated images and data to SuperMod 10.3
+
+</br><img src="https://img.shields.io/badge/-bug%20fixes-b22">  
+- Fixed missing vehicle images for `BMP-1 ZU-23-2`, `BTR-D PKM`, `CH-178`, `Cobra II MG3 RWS`, `FV520 CTAS40`, `LAV III M2 RWS`, `LUV-A1 Logistics`, `LUV-A1 Transport`, `M113A2T M2`, `M113A2T Mk19`, `M113A3 C6`, `MTLB VMK`, `Modern Technical UB-32`, `Pickup Truck`, `Transport Modern Pickup`, `Transport Pickup Truck`, `ZSD89 APC QJZ89`, `ZSD89 APC QLZ87` & `ZSL10 QLZ87`
+- Fixed a team's unit icon missing from the faction bar and faction dialog when loading a server link while that team was on a boat-spawn unit variant (e.g. `_Boats` suffix)
+- Fixed `SU_FSF` flag incorrectly mixed with `SU_FSA` flag.
+
+</br></br><!-- CHANGELOG SPLIT MARKER -->
+
+
+# <img src="https://img.shields.io/badge/-minor%20release-cd6f68?style=for-the-badge"> **46.1.0** *(2026-10-09)*
+
+👻 *(You can disable the horrible Halloween font in `Settings > Map`.)*
+
+</br><img src="https://img.shields.io/badge/-new%20features-green">
+- 3D Mode: The minimap is now a replica of the regular 2D map. You can interact with it (select flags, create markers and targets) without leaving 3D mode
+- 3D Mode: Left-click to place an "Observation Marker" that always shows its distance from the camera (Thanks grey275!)
+- 3D Mode: All markers created on the 2D map now also appear in 3D (Thanks grey275!)
+- 3D Mode: Added "Terrain" as an additional texture
+- A toast now shows what's new after each update
+- Reworked the 3D settings card
+- Updated the Fool's Road minimap
+- Reworked toast colors
+
+</br><img src="https://img.shields.io/badge/-bug%20fixes-b22">  
+- Fixed a UX bug when the Session button is hidden from the map menu
+- The map grid now displays the last column/row label when there's enough room for it
+- The 3D button can now be hidden from the map menu
+- 3D Mode: The minimap now scales with screen size and is hidden on mobile
+- 3D Mode: Controls are now shown while flying (with a setting to show/hide them)
+- 3D Mode: Fixed the bottom of the settings card being covered by the layer selector
+- 3D Mode: Added a button to exit "Flying Mode" on mobile
+- 3D Mode: Improved asset caching so assets are no longer re-downloaded every time
+
+</br></br><!-- CHANGELOG SPLIT MARKER -->
+
+
 # <img src="https://img.shields.io/badge/-major%20release-b22222?style=for-the-badge"> **46.0.0** *(2026-10-02)*
 
 SquadCalc now uses a new layer extractor tool made by **yobaNGE**: **[SquadPipeline](https://github.com/yobaNGE/squad-map-data-CUE4Parse)**.

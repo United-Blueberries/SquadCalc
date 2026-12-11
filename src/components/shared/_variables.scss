@@ -1,13 +1,17 @@
 // Colors
 $mainColor: #5f6ad0; // UBG
+$mainColorAccent: #4b55b3; // UBG
 $mainBGColor: #10081a; // UBG
 $mainTxtColor: #fff;
-$newColor: green;
+$newColor: #008000;
 
 
 :root {
     --main-color: #{$mainColor}; // Interpolation so we can use this color in JS
     color-scheme: dark;
+    // choices.js default (4px 16px 4px 4px) reserves room for its caret inside the
+    // closed value - every dropdown here pads .choices__inner instead
+    --choices-list-single-padding: 0;
 }
 
 // Fonts
@@ -86,58 +90,58 @@ button:focus {
 // Text-Shadows/Ouline
 @mixin text-outline {
     font-weight: bold;
-    text-shadow: 1px 1px 0 #111,
-    -1px 1px 0 #111,
-    1px -1px 0 #111,
-    -1px -1px 0 #111,
-   0 1px 0 #111,
-    0 -1px 0 #111,
-    -1px 0 0 #111,
-    1px 0 0 #111,
-    1px 2px 0 #111,
-    -1px 2px 0 #111,
-    1px -2px 0 #111,
-    -2px -2px 0 #111,
-    0 2px 0 #111,
-    0 -2px 0 #111,
-    -1px 0 0 #111,
-    1px 0 0 #111,
-    1px 1px 0 #111,
-    -1px 1px 0 #111,
-    1px -1px 0 #111,
-    -1px -1px 0 #111,
-    1px 2px 0 #111,
-    -1px 1px 0 #111,
-    1px -1px 0 #111,
-    -1px -1px 0 #111;
+    text-shadow: 1px 1px 0 $mainBGColor,
+    -1px 1px 0 $mainBGColor,
+    1px -1px 0 $mainBGColor,
+    -1px -1px 0 $mainBGColor,
+   0 1px 0 $mainBGColor,
+    0 -1px 0 $mainBGColor,
+    -1px 0 0 $mainBGColor,
+    1px 0 0 $mainBGColor,
+    1px 2px 0 $mainBGColor,
+    -1px 2px 0 $mainBGColor,
+    1px -2px 0 $mainBGColor,
+    -2px -2px 0 $mainBGColor,
+    0 2px 0 $mainBGColor,
+    0 -2px 0 $mainBGColor,
+    -1px 0 0 $mainBGColor,
+    1px 0 0 $mainBGColor,
+    1px 1px 0 $mainBGColor,
+    -1px 1px 0 $mainBGColor,
+    1px -1px 0 $mainBGColor,
+    -1px -1px 0 $mainBGColor,
+    1px 2px 0 $mainBGColor,
+    -1px 1px 0 $mainBGColor,
+    1px -1px 0 $mainBGColor,
+    -1px -1px 0 $mainBGColor;
 }
 
 @mixin light-text-outline {
     font-weight: bold;
-    text-shadow: 1px 1px 0 #111,
-    -1px 1px 0 #111,
-    1px -1px 0 #111,
-    -1px -1px 0 #111,
-   0 1px 0 #111,
-    0 -1px 0 #111,
-    -1px 0 0 #111,
-    1px 0 0 #111,
-    1px 1px 0 #111,
-    -1px 1px 0 #111,
-    1px -1px 0 #111,
-    -1px -1px 0 #111,
-    0 1px 0 #111,
-    0 -1px 0 #111,
-    -1px 0 0 #111,
-    1px 0 0 #111,
-    1px 1px 0 #111,
-    -1px 1px 0 #111,
-    1px -1px 0 #111,
-    -1px -1px 0 #111,
-    1px 1px 0 #111,
-    -1px 1px 0 #111,
-    1px -1px 0 #111,
-    -1px -1px 0 #111;
+    text-shadow: 1px 1px 0 $mainBGColor,
+    -1px 1px 0 $mainBGColor,
+    1px -1px 0 $mainBGColor,
+    -1px -1px 0 $mainBGColor,
+   0 1px 0 $mainBGColor,
+    0 -1px 0 $mainBGColor,
+    -1px 0 0 $mainBGColor,
+    1px 0 0 $mainBGColor,
+    1px 1px 0 $mainBGColor,
+    -1px 1px 0 $mainBGColor,
+    1px -1px 0 $mainBGColor,
+    -1px -1px 0 $mainBGColor,
+    0 1px 0 $mainBGColor,
+    0 -1px 0 $mainBGColor,
+    -1px 0 0 $mainBGColor,
+    1px 0 0 $mainBGColor,
+    1px 1px 0 $mainBGColor,
+    -1px 1px 0 $mainBGColor,
+    1px -1px 0 $mainBGColor,
+    -1px -1px 0 $mainBGColor,
+    1px 1px 0 $mainBGColor,
+    -1px 1px 0 $mainBGColor,
+    1px -1px 0 $mainBGColor,
+    -1px -1px 0 $mainBGColor;
 }
 
 .unselectable {
@@ -177,12 +181,6 @@ button:focus {
     }
 }
 
-#helpDialog.animate__animated {
-    &.animate__fadeIn {
-        --animate-duration: 3.1s;
-        
-    }
-}
 
 /**************************************
 *  Animations
@@ -220,15 +218,6 @@ button:focus {
     100% {
         top: 0;
         opacity: 1;
-    }
-}
-
-@keyframes loading {
-    0% {
-        background-position: right bottom;
-    }
-    100% {
-        background-position: left bottom;
     }
 }
 

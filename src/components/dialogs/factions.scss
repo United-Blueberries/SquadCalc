@@ -6,68 +6,44 @@
     100% { left: 150%; }
 }
 
-.unit-option {
-    display: flex;
-    gap: 10px;
-    .unit-logo {
-        width: 35px;
-        height: 35px;
-        &.selection {
-            border: none;
-        }
-    }
-    .unit-texts {
-        display: flex;
-        flex-direction: column;
-        // justify-content: center;
-        flex: 1;
-        min-width: 0;
-    }
-    .unit-type {
-        font-weight: bold;
-        font-size: 13px;
-        line-height: 1.5em;
-        margin-top: 0.3em;
-    }
-    .unit-name {
-        @include variables.light-text-outline;
-        color: #ccc;
-        font-size: 9px;
-        line-height: 1.3em;
-        font-style: italic;
-        text-transform: capitalize;
-    }
-}
-
-
 .hidden-selector {
     display: none;
 }
 
 .btn-pin {
-    color: #111;
-    background-color: white;
+    // Pin/unpin icon button, sits next to each team's unit picker
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(22px, 7vw, 32px);
+    height: clamp(34px, 11vw, 50px); // matches .unit-picker-btn
+    padding: 0;
+    border: none;
+    border-radius: 3px;
+    background-color: variables.$mainBGColor;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
     cursor: pointer;
-    text-align: center;
-    padding: 0.65em 1.2em;
-    font-size: 1em;
-    font-weight: bold;
-    margin: 0.5em auto;
-    width: 80%;
-    max-width: 200px;
-
-    @media screen and (width <= 35em) {
-        font-size: 1em;
-        padding: 0.75em 1em;
-    }
     transition: background-color 0.2s ease;
+    svg {
+        width: 40%;
+        height: 40%;
+        fill: #ccc;
+        transform: rotate(45deg);
+        transition: transform 0.2s ease, fill 0.2s ease;
+    }
     &:hover {
-        background-color: #e0e0e0;
+        background-color: #2a2a2a;
+        svg {
+            fill: variables.$mainTxtColor;
+        }
     }
     &.active {
         background-color: variables.$mainColor;
-        color: white;
-        text-transform: uppercase;
+        svg {
+            fill: variables.$mainTxtColor;
+            transform: none;
+        }
         &:hover {
             background-color: color.adjust(variables.$mainColor, $lightness: -8%);
         }
@@ -76,27 +52,10 @@
         cursor: not-allowed;
         opacity: 0.4;
         &:hover {
-            background-color: white;
+            background-color: variables.$mainBGColor;
         }
     }
 }
-
-.countryFlags {
-    padding: 0;
-    margin: 0;
-    .img-flag {
-        width: 45px;
-        border: solid rgba(255, 255, 255, 0.336) 0.1px;
-        box-shadow: 0 0 5px rgb(37, 37, 37);
-    }
-    .flag-label {
-        position: relative;
-        letter-spacing: normal;
-        font-size: 1.4em;
-        line-height: 1.2em;
-    }
-}
-
 
 #factionsDialog {
     border-radius: 0;
@@ -123,25 +82,12 @@
         text-transform: uppercase;
 
         @include variables.text-outline;
-
         .team-faction-name {
             font-size: 0.7em;
+            max-width: 14em;
         }
-
         .team-faction-name:empty {
             display: none;
-        }
-
-        .team-label {
-            font-size: 0.55em;
-            font-weight: 700;
-            opacity: 1;
-        }
-
-        .team-faction-name:empty ~ .team-label {
-            font-size: 1em;
-            font-weight: inherit;
-            opacity: 1;
         }
     }
     #factionTop {
@@ -156,7 +102,8 @@
             left: 50%;
             top: 50%;
             transform: translate(-50%, -50%);
-            color: #fff;
+            color: variables.$mainTxtColor;
+            font-family: variables.$logoFont;
             font-size: clamp(2em, 8vw, 7em);
             font-weight: 900;
             line-height: 1;
@@ -219,7 +166,7 @@
         .team-selectors {
             display: flex;
             flex-direction: row;
-            gap: clamp(0.35em, 1.5vw, 1em);
+            gap: 0.75em;
             justify-content: center;
             align-items: center;
             margin: 0.4em 0;
@@ -233,7 +180,7 @@
         .picker-btn {
             position: relative;
             cursor: pointer;
-            background: #111;
+            background: variables.$mainBGColor;
             box-shadow: 0 0 0 1px rgba(255,255,255,0.2);
             border-radius: 3px;
             display: flex;
@@ -258,6 +205,26 @@
                 object-fit: cover;
                 pointer-events: none;
             }
+            .team-label {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                pointer-events: none;
+                color: variables.$mainTxtColor;
+                font-family: variables.$logoFont;
+                font-size: clamp(0.9em, 2.8vw, 1.7em);
+                font-weight: 700;
+                letter-spacing: normal;
+                text-transform: uppercase;
+                transition: opacity 0.25s ease-in-out;
+
+                @include variables.text-outline;
+            }
+            &:hover .team-label:has(~ .picker-label) {
+                opacity: 0;
+            }
             .picker-label {
                 position: absolute;
                 inset: 0;
@@ -271,7 +238,7 @@
                 svg {
                     width: 1.4em;
                     height: 1.4em;
-                    fill: white;
+                    fill: variables.$mainTxtColor;
                 }
             }
             &:hover .picker-label {
@@ -331,7 +298,7 @@
                 svg {
                     width: 1.2em;
                     height: 1.2em;
-                    fill: white;
+                    fill: variables.$mainTxtColor;
                 }
             }
             &:hover .picker-label {
@@ -382,29 +349,29 @@
                     background: variables.$mainColor;
                     .vehicle-meta .delayHolder {
                         .count-delay {
-                            color: white;
+                            color: variables.$mainTxtColor;
                         }
                         .count-delay-icon svg {
-                            fill: white;
+                            fill: variables.$mainTxtColor;
                         }
                     } 
                     .vehicle-meta .respawnHolder {
                         .respawn {
-                            color: white;
+                            color: variables.$mainTxtColor;
                         }
                         .respawn-icon {
                             svg {
-                                fill: white!important;;
+                                fill: variables.$mainTxtColor!important;;
                             }
                         }
                     }
                     .vehicle-meta .ticketHolder {
                         .ticket {
-                            color: white;
+                            color: variables.$mainTxtColor;
                         }
                         .ticket-icon {
                             svg {
-                                fill: white;
+                                fill: variables.$mainTxtColor;
                             }
                         }
                     }
@@ -417,29 +384,29 @@
                 align-items: flex-start;
                 .vehicle-meta .delayHolder {
                     .count-delay {
-                        color: white;
+                        color: variables.$mainTxtColor;
                     }
                     .count-delay-icon svg {
-                        fill: white;
+                        fill: variables.$mainTxtColor;
                     }
                 } 
                 .vehicle-meta .respawnHolder {
                     .respawn {
-                        color: white;
+                        color: variables.$mainTxtColor;
                     }
                     .respawn-icon {
                         svg {
-                            fill: white!important;
+                            fill: variables.$mainTxtColor!important;
                         }
                     }
                 }
                  .vehicle-meta .ticketHolder {
                     .ticket {
-                        color: white;
+                        color: variables.$mainTxtColor;
                     }
                     .ticket-icon {
                         svg {
-                            fill: white;
+                            fill: variables.$mainTxtColor;
                         }
                     }
                 }
@@ -482,7 +449,7 @@
                             }
                             text-decoration: none;
                             > span {
-                                color: white;
+                                color: variables.$mainTxtColor;
                                 font-family: oswald, sans-serif;
                                 font-weight: bold;
                                 text-align: center;
@@ -553,9 +520,11 @@
             flex-grow: 1;
             letter-spacing: normal;
             .vehicle-type {
-                font-size: 1.3em;
+                font-family: variables.$logoFont;
+                font-size: 1.4em;
                 font-weight: bold;
-                color: #fff;
+                text-transform: uppercase;
+                color: variables.$mainTxtColor;
                 cursor: pointer;
                 text-align: center;
                 white-space: nowrap;
@@ -573,9 +542,9 @@
                     gap: 0.3em;
                     margin-bottom: 0.3em;
                     &.warning {
-                        color: firebrick;
+                        color: variables.$mainColor;
                         .respawn-icon svg {
-                            fill: firebrick;
+                            fill: variables.$mainColor;
                         }
                     }
                     .respawn-icon, .ticket-icon {
