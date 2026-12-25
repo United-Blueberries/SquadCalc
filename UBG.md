@@ -16,6 +16,7 @@ Fork of [sh4rkman/SquadCalc](https://github.com/sh4rkman/SquadCalc), kept curren
 - `public/locales/*/settings.json` — `mainbaseProtection` string
 - `src/js/squadCalc.js` — `loadTheme()` pins map overlay color to firebrick
 - `src/components/shared/_variables.scss` — purple theme colors
+- `src/components/shared/_responsive.scss` — no scrollbar on the map list on tall viewports
 - `public/img/favicons/*` — UBG icons under upstream file names
 
 ## Syncing
