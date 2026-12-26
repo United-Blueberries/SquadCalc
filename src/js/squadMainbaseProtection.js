@@ -5,11 +5,8 @@ import "./squad3DMainbaseProtection.js";
 // UBG fork: mainbase protection (MBC) zones. Everything lives in this file so upstream
 // syncs only touch the few `// UBG` hooks in squadLayer/squadObjective/squadSettings.
 
-// Maps with a 3x3 protection grid, every other map uses 5x5
-const GRID_3X3 = new Set([
-    "Belaya", "Chora", "Fallujah", "FoolsRoad", "Harju", "Kamdesh", "Kohat", "Kokan",
-    "Logar", "Mestia", "Mutaha", "Narva", "Narva_f", "Pacific", "Sumari",
-]);
+// Cells protected on each side of the main's own cell: 1 = 3x3, on every map
+const GRID_RADIUS = 1;
 
 /**
  * Manages mainbase protection visualization with exclusion zones
@@ -18,13 +15,12 @@ const GRID_3X3 = new Set([
 export class SquadMainbaseProtection extends FeatureGroup {
     /**
      * @param {L.LatLng} mainbaseLatLng - Center point of the mainbase
-     * @param {number} gridSize - Size of protection area in grid squares (3 or 5)
      * @param {number} gameToMapScale - Conversion factor from game coordinates to map pixels
      * @param {number} gameToMapScaleY - Y-axis conversion factor (may differ from X)
      * @param {string} teamColor - Color for protection zone visualization
      * @param {L.Map} map - Leaflet map instance
      */
-    constructor(mainbaseLatLng, gridSize, gameToMapScale, gameToMapScaleY, teamColor, map) {
+    constructor(mainbaseLatLng, gameToMapScale, gameToMapScaleY, teamColor, map) {
         super();
         
         // Normalize coordinates: accept both array [lat, lng] and LatLng objects
@@ -58,7 +54,6 @@ export class SquadMainbaseProtection extends FeatureGroup {
         }
         
         this.mainbaseLatLng = normalizedLatLng;
-        this.gridSize = gridSize;
         this.gameToMapScale = gameToMapScale;
         this.gameToMapScaleY = gameToMapScaleY;
         this.teamColor = teamColor;
@@ -195,7 +190,7 @@ export class SquadMainbaseProtection extends FeatureGroup {
      * @returns {Array<[number, number]>} Array of [gridX, gridY] coordinates
      */
     _getProtectionGridCoordinates() {
-        const radius = Math.floor(this.gridSize / 2); // 1 for 3x3, 2 for 5x5
+        const radius = GRID_RADIUS;
         const coords = [];
         
         for (let x = -radius; x <= radius; x++) {
@@ -404,7 +399,7 @@ export class SquadMainbaseProtection extends FeatureGroup {
             // Clear existing boundary
             this.boundaryLayer.clearLayers();
             
-            const radius = Math.floor(this.gridSize / 2);
+            const radius = GRID_RADIUS;
             const corners = [
                 [-radius - 0.5, -radius - 0.5],
                 [radius + 0.5, -radius - 0.5],
@@ -572,13 +567,11 @@ export class SquadMainbaseProtection extends FeatureGroup {
  * @param {SquadLayer} layer
  */
 export function createMainbaseProtections(layer) {
-    const gridSize = GRID_3X3.has(layer.map.activeMap?.name) ? 3 : 5;
     layer.mainbaseProtections = [];
 
     layer.mains.forEach((mainbase) => {
         const protection = new SquadMainbaseProtection(
             mainbase.latlng,
-            gridSize,
             layer.map.gameToMapScale,
             layer.map.gameToMapScaleY,
             App.mainColor,
