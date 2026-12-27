@@ -3,7 +3,7 @@
 Fork of [sh4rkman/SquadCalc](https://github.com/sh4rkman/SquadCalc), kept current with GitHub **Sync fork** (upstream → fork only).
 
 ## Fork-only files (never conflict)
-- `src/js/squadMainbaseProtection.js` — mainbase protection (MBC) zones + all their logic (3x3 cells on every map, show/hide rules)
+- `src/js/squadMainbaseProtection.js` — mainbase protection (MBC) zones + all their logic (3x3 map list, show/hide rules)
 - `src/js/squad3DMainbaseProtection.js` — MBC zones in the 3D view; wraps `Squad3DSimulation.prototype._drawCapzones` instead of patching `squad3DSimulation.js`
 - `Dockerfile`, `.dockerignore`, `docker-compose.yml` (host-specific settings go in an untracked `docker-compose.override.yml` on the server)
 - `UBG.md`
