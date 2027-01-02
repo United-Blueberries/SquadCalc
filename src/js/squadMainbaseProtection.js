@@ -8,7 +8,7 @@ import "./squad3DMainbaseProtection.js";
 // Maps with a 3x3 protection grid, every other map uses 5x5
 const GRID_3X3 = new Set([
     "Belaya", "Chora", "Fallujah", "FoolsRoad", "Harju", "Kamdesh", "Kohat", "Kokan",
-    "Logar", "Mestia", "Mutaha", "Narva", "Narva_f", "Pacific", "Sumari",
+    "Logar", "Mestia", "Mutaha", "Narva", "Narva_f", "OskilRiver", "Pacific", "Sumari",
 ]);
 
 /**
